@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120E1B">
+<title>Manuel Zurlo: Hair Leaving Party</title>
+<meta name="description" content="Manuel Zurlo saluta la sua chioma. Vieni a brindare, i capelli no.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep:#120E1B;
+    --bg-mid:#1C1530;
+    --bg-mid-2:#241a3d;
+    --glow-gold:#F5B942;
+    --glow-amber:#FF8A45;
+    --accent-violet:#8B6CF2;
+    --text-primary:#F5F1FA;
+    --text-muted:#a79fc4;
+    --text-faint:#7c7397;
+    --glass-bg:rgba(255,255,255,0.05);
+    --glass-bg-strong:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.10);
+    --glass-border-strong:rgba(255,255,255,0.20);
+    --radius-lg:28px;
+    --radius-md:20px;
+    --radius-pill:999px;
+    --font-display:'Plus Jakarta Sans', 'Inter', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --shadow-gold: 0 12px 32px -8px rgba(245,185,66,0.45);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    min-height:100dvh;
+    font-family:var(--font-body);
+    color:var(--text-primary);
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg-mid-2) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2{ font-family:var(--font-display); margin:0; }
+
+  p{ margin:0; }
+
+  a{ color:inherit; }
+
+  button{ font-family:inherit; }
+
+  :focus-visible{
+    outline:2px solid var(--glow-gold);
+    outline-offset:3px;
+    border-radius:8px;
+  }
+
+  /* ---------- Glow ambientale: il "riflesso al tramonto" ---------- */
+  .bg-glow{
+    position:fixed;
+    top:-18vw;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(900px, 160vw);
+    height:min(900px, 160vw);
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, rgba(245,185,66,0.35) 0%, rgba(255,138,69,0.16) 35%, rgba(139,108,242,0.10) 55%, transparent 72%);
+    filter:blur(10px);
+    pointer-events:none;
+    z-index:0;
+    opacity:0;
+    animation:glow-in 1.6s ease-out forwards;
+  }
+
+  @keyframes glow-in{
+    from{ opacity:0; transform:translateX(-50%) scale(0.85); }
+    to{ opacity:1; transform:translateX(-50%) scale(1); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:1080px;
+    margin:0 auto;
+    padding-inline:clamp(1.25rem, 5vw, 2.5rem);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:calc(clamp(3rem, 10vh, 5rem) + env(safe-area-inset-top, 0px));
+    padding-bottom:clamp(2.5rem, 8vw, 4rem);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:1.5rem;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding:0.55rem 1.15rem;
+    border-radius:var(--radius-pill);
+    background:var(--glass-bg-strong);
+    border:1px solid rgba(245,185,66,0.4);
+    color:var(--glow-gold);
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.02em;
+    animation:badge-pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(245,185,66,0.35); }
+    50%{ box-shadow:0 0 0 9px rgba(245,185,66,0); }
+  }
+
+  .hero-title{
+    font-size:clamp(2.1rem, 6.5vw, 3.6rem);
+    font-weight:800;
+    line-height:1.12;
+    max-width:16ch;
+    background:linear-gradient(100deg, var(--glow-gold) 0%, var(--glow-amber) 45%, var(--accent-violet) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero-subtitle{
+    max-width:52ch;
+    font-size:clamp(1rem, 2.4vw, 1.15rem);
+    color:var(--text-muted);
+  }
+
+  /* ---------- Counter card ---------- */
+  .counter-card{
+    margin-top:0.5rem;
+    width:100%;
+    max-width:420px;
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:var(--radius-lg);
+    padding:clamp(1.75rem, 5vw, 2.25rem) clamp(1.5rem, 5vw, 2rem);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.1rem;
+  }
+
+  .counter-label{
+    font-size:0.9rem;
+    color:var(--text-muted);
+  }
+
+  .counter-number{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(3rem, 14vw, 4.25rem);
+    line-height:1;
+    background:linear-gradient(180deg, #ffffff 0%, #d9d1ef 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .cta-button{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    width:100%;
+    padding:1.05rem 1.5rem;
+    border-radius:var(--radius-pill);
+    font-size:1.05rem;
+    font-weight:700;
+    color:#241505;
+    background:linear-gradient(120deg, var(--glow-gold), var(--glow-amber));
+    box-shadow:var(--shadow-gold);
+    transition:transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+
+  .cta-button:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 16px 36px -6px rgba(245,185,66,0.55);
+  }
+
+  .cta-button:active:not(:disabled){
+    transform:translateY(0);
+  }
+
+  .cta-button:disabled{
+    cursor:default;
+  }
+
+  .cta-button.is-confirmed{
+    background:var(--glass-bg-strong);
+    color:var(--text-primary);
+    border:1px solid var(--glass-border-strong);
+    box-shadow:none;
+  }
+
+  .status-message{
+    min-height:1.3em;
+    font-size:0.92rem;
+    color:var(--glow-gold);
+    font-weight:500;
+  }
+
+  /* ---------- Sezioni generiche ---------- */
+  .section{
+    padding-block:clamp(2.5rem, 7vw, 4.5rem);
+    border-top:1px solid var(--glass-border);
+  }
+
+  .section-title{
+    font-size:clamp(1.5rem, 4vw, 2rem);
+    font-weight:800;
+    text-align:center;
+    margin-bottom:clamp(1.75rem, 5vw, 2.5rem);
+  }
+
+  /* ---------- Vantaggi ---------- */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+
+  @media (min-width:560px){
+    .cards-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  @media (min-width:960px){
+    .cards-grid{ grid-template-columns:repeat(4, 1fr); }
+  }
+
+  .card{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-md);
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.85rem;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover{
+    border-color:var(--glass-border-strong);
+    transform:translateY(-3px);
+  }
+
+  .card-icon{
+    width:52px;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(245,185,66,0.35), rgba(139,108,242,0.15));
+    border:1px solid var(--glass-border);
+    font-size:1.4rem;
+  }
+
+  .card-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.05rem;
+  }
+
+  .card-text{
+    color:var(--text-muted);
+    font-size:0.92rem;
+  }
+
+  /* ---------- Logistica ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1rem;
+    max-width:640px;
+    margin-inline:auto;
+  }
+
+  @media (min-width:600px){
+    .info-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  .info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:1rem;
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-md);
+    padding:1.25rem;
+  }
+
+  .info-icon{
+    font-size:1.4rem;
+    line-height:1;
+    flex-shrink:0;
+  }
+
+  .info-label{
+    font-size:0.85rem;
+    color:var(--text-faint);
+    margin-bottom:0.2rem;
+  }
+
+  .info-value{
+    font-weight:600;
+    font-size:1rem;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer{
+    padding:clamp(2rem, 6vw, 3rem) 0 calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    text-align:center;
+    color:var(--text-faint);
+    font-size:0.85rem;
+    border-top:1px solid var(--glass-border);
+  }
+
+  .footer p + p{ margin-top:0.4rem; }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-glow{ animation:none; opacity:1; }
+    .badge{ animation:none; }
+    .card, .cta-button{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">📅 DATA: COMING SOON</span>
+
+      <h1 class="hero-title">Manuel Zurlo: Hair Leaving Party</h1>
+
+      <p class="hero-subtitle">
+        Dopo anni di onorato servizio, la chioma di Manuel appende il pettine al chiodo.
+        Preparate un brindisi e un applauso commosso: si chiude ufficialmente l'archivio
+        delle pettinature 2003&ndash;2026, dalla riga laterale alla fase sperimentale che è meglio non nominare.
+      </p>
+
+      <div class="counter-card">
+        <p class="counter-label">Persone già pronte a brindare alla lucidità</p>
+        <p class="counter-number" id="counterNumber" aria-live="polite">0</p>
+        <button type="button" id="rsvpBtn" class="cta-button">Parteciperò alla veglia 🍺</button>
+        <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="section vantaggi">
+        <h2 class="section-title">I Vantaggi della Pelata</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">🏎️</div>
+            <h3 class="card-title">Aerodinamica da Formula 1</h3>
+            <p class="card-text">Zero resistenza all'aria, curve prese senza un solo ciuffo fuori posto perché di ciuffi, semplicemente, non ce ne sono più.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💰</div>
+            <h3 class="card-title">Risparmio shampoo: +400€/anno</h3>
+            <p class="card-text">Il balsamo verrà tenuto per la barba. Forse. Il flacone del 2019 finalmente va in pensione con onore.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💨</div>
+            <h3 class="card-title">Asciugatura in 3 secondi netti</h3>
+            <p class="card-text">Il phon va in pensione anticipata. Persino un asciugamano, ormai, è considerato uno spreco di risorse.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3 class="card-title">Meno attrito, più velocità</h3>
+            <p class="card-text">Nessuno studio scientifico lo conferma, ma ci crediamo con una fede quasi religiosa.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section logistica">
+        <h2 class="section-title">Dettagli logistici (per ora)</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <p class="info-label">Location</p>
+              <p class="info-value">Segui il riflesso al tramonto</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🎩</span>
+            <div>
+              <p class="info-label">Dress code</p>
+              <p class="info-value">Berretto ammesso solo ai codardi</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Nessun follicolo è stato maltrattato nella realizzazione di questo evento: se n'è semplicemente andato in pensione anticipata.</p>
+      <p>Manuel Zurlo Hair Leaving Party — ex chioma, per sempre nei nostri ricordi.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var BASE = 'https://abacus.jasoncameron.dev';
+      var NAMESPACE = 'zurlo-party';
+      var KEY = 'partecipanti';
+      var STORAGE_KEY = 'zurlo_party_registered';
+
+      var counterEl = document.getElementById('counterNumber');
+      var btn = document.getElementById('rsvpBtn');
+      var statusEl = document.getElementById('statusMessage');
+
+      function formatNumber(value) {
+        var num = Number(value);
+        if (isNaN(num)) num = 0;
+        return num.toLocaleString('it-IT');
+      }
+
+      function setCounter(value) {
+        counterEl.textContent = formatNumber(value);
+      }
+
+      function markAsConfirmed(message) {
+        btn.disabled = true;
+        btn.classList.add('is-confirmed');
+        btn.textContent = message;
+      }
+
+      function coriandoliPioggia() {
+        if (typeof confetti !== 'function') return;
+        var colors = ['#F5B942', '#FF8A45', '#8B6CF2', '#F5F1FA'];
+        var end = Date.now() + 1200;
+
+        (function frame() {
+          confetti({ particleCount: 4, angle: 60, spread: 65, startVelocity: 45, origin: { x: 0, y: 0.4 }, colors: colors });
+          confetti({ particleCount: 4, angle: 120, spread: 65, startVelocity: 45, origin: { x: 1, y: 0.4 }, colors: colors });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+
+        confetti({ particleCount: 90, spread: 100, startVelocity: 40, origin: { x: 0.5, y: 0.3 }, colors: colors });
+      }
+
+      // Carica il conteggio attuale, senza bloccare la pagina in caso di errore
+      fetch(BASE + '/get/' + NAMESPACE + '/' + KEY)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Risposta non valida');
+          return res.json();
+        })
+        .then(function (data) {
+          setCounter(data && typeof data.value !== 'undefined' ? data.value : 0);
+        })
+        .catch(function () {
+          setCounter(0);
+        });
+
+      // Se l'utente ha già confermato in precedenza, blocca subito il bottone
+      if (localStorage.getItem(STORAGE_KEY)) {
+        markAsConfirmed('Hai già confermato la tua presenza!');
+      }
+
+      btn.addEventListener('click', function () {
+        if (localStorage.getItem(STORAGE_KEY)) {
+          markAsConfirmed('Hai già confermato la tua presenza!');
+          return;
+        }
+
+        btn.disabled = true;
+
+        fetch(BASE + '/hit/' + NAMESPACE + '/' + KEY)
+          .then(function (res) {
+            if (!res.ok) throw new Error('Risposta non valida');
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && typeof data.value !== 'undefined') setCounter(data.value);
+          })
+          .catch(function () {
+            // Il conteggio remoto non risponde: la conferma locale procede comunque
+          })
+          .then(function () {
+            localStorage.setItem(STORAGE_KEY, 'true');
+            markAsConfirmed('Presenza confermata ✅');
+            statusEl.textContent = "Presenza registrata! Lucidiamo la testa per l'occasione";
+            coriandoliPioggia();
+          });
+      });
+    });
+  </script>
+</body>
+</html>
